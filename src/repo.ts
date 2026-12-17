@@ -177,7 +177,7 @@ export function closeWeek(label?: string) {
 
   db.prepare("UPDATE weeks SET status = 'closed', closed_at = datetime('now') WHERE id = ?").run(week.id);
 
-  return { label: week.label, ...computation, carryForward: Object.fromEntries(newCarry.entries()) };
+  return { label: week.label, status: "closed", ...computation, carryForward: Object.fromEntries(newCarry.entries()) };
 }
 
 export function listWeeks() {
